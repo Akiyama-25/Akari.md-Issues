@@ -1,9 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "personal-askbox",
+  "name": "akari-md-issues",
   "main": "workers/entry.mjs",
   "compatibility_date": "2026-06-20",
-  "compatibility_flags": ["nodejs_compat"],
+  "compatibility_flags": [
+    "nodejs_compat"
+  ],
+  "routes": [
+    {
+      "pattern": "ask.anon-akari.top",
+      "custom_domain": true
+    }
+  ],
   "assets": {
     "directory": ".open-next/assets",
     "binding": "ASSETS",
@@ -14,29 +22,26 @@
     "enabled": true
   },
   "vars": {
-    "SITE_NAME": "个人提问箱",
-    "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAADq_TbFIo0fHRcu3",
-    "NEXT_PUBLIC_ALGOLIA_APP_ID": "FF78XADSJ7",
-    "NEXT_PUBLIC_ALGOLIA_SEARCH_ONLY_API_KEY": "e6fd0162fb754ba22e033739da33cb37",
-    "NEXT_PUBLIC_ALGOLIA_INDEX": "askbox"
+    "SITE_NAME": "Akari's AskBox",
+    "NEXT_PUBLIC_TURNSTILE_SITE_KEY": "0x4AAAAAAGg0_FjHLPL4GFLV"
   },
   "d1_databases": [
     {
       "binding": "DB",
-      "database_name": "askbox-db",
-      "database_id": "ea778314-7efa-497e-ac90-889146e676ef"
+      "database_name": "akari-md-issues",
+      "database_id": "5ac960e6-0f5d-4c51-9b24-ddf80f4da79a"
     }
   ],
   "kv_namespaces": [
     {
       "binding": "ASKBOX_KV",
-      "id": "3db16436976143fc96b862dcb922162a"
+      "id": "c189452b5bbd44cca3060aee6dd34908"
     }
   ],
   "r2_buckets": [
     {
       "binding": "ASKBOX_R2",
-      "bucket_name": "askbox-uploads"
+      "bucket_name": "akari-md-issues"
     }
   ]
 }

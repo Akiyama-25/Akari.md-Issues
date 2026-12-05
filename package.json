@@ -15,11 +15,11 @@
     "test": "node --import tsx --test tests/public-assets.test.mjs tests/build-dependencies.test.mjs tests/markdown.test.ts",
     "cf:build": "opennextjs-cloudflare build && node scripts/prepare-public-assets.mjs",
     "cf:preview": "pnpm run cf:build && wrangler dev",
-    "cf:deploy": "pnpm run cf:build && wrangler deploy --domain askbox.nekro.top",
-    "db:local": "wrangler d1 execute askbox-db --local --file=./db/schema.sql",
-    "db:remote": "wrangler d1 execute askbox-db --remote --file=./db/schema.sql",
-    "db:migrate:local": "wrangler d1 migrations apply askbox-db --local",
-    "db:migrate:remote": "wrangler d1 migrations apply askbox-db --remote"
+    "cf:deploy": "pnpm run cf:build && wrangler deploy",
+    "db:local": "wrangler d1 execute akari-md-issues --local --file=./db/schema.sql",
+    "db:remote": "wrangler d1 execute akari-md-issues --remote --file=./db/schema.sql",
+    "db:migrate:local": "wrangler d1 migrations apply akari-md-issues --local",
+    "db:migrate:remote": "wrangler d1 migrations apply akari-md-issues --remote"
   },
   "dependencies": {
     "@cloudflare/workers-types": "5.20261104.1",
